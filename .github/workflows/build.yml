@@ -43,6 +43,7 @@ jobs:
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
+            OTHER_LDFLAGS="-lresolv" \
             build
 
       - name: Fake-sign with entitlements (TrollStore)
