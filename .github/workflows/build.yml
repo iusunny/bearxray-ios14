@@ -1,0 +1,68 @@
+name: Build IPA
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Select Xcode 16.4
+        run: sudo xcode-select -s /Applications/Xcode_16.4.app
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.27"
+
+      - name: Build LibXray.xcframework (iOS 14)
+        run: |
+          git clone --depth 1 https://github.com/XTLS/libXray.git ../libXray
+          cd ../libXray
+          # Lower iOS deployment target 15.0 -> 14.0 (only the iOS targets
+          # in apple_go.py carry "15.0"; macOS is 12.0, tvOS is 17.0)
+          sed -i '' 's/"15\.0"/"14.0"/g' build/app/apple_go.py
+          grep -n '"14.0"' build/app/apple_go.py
+          python3 build/main.py apple go
+          cp -R LibXray.xcframework "$GITHUB_WORKSPACE/LibXray.xcframework"
+          ls "$GITHUB_WORKSPACE/LibXray.xcframework"
+
+      - name: Build app (unsigned)
+        run: |
+          xcodebuild \
+            -project BearXray.xcodeproj \
+            -scheme BearXray \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build
+
+      - name: Fake-sign with entitlements (TrollStore)
+        run: |
+          brew install ldid
+          APP="build/Build/Products/Release-iphoneos/BearXray.app"
+          ldid -STunnel/Tunnel.entitlements "$APP/PlugIns/Tunnel.appex/Tunnel"
+          ldid -SBearXray/BearXray.entitlements "$APP/BearXray"
+          ldid -e "$APP/BearXray"
+          ldid -e "$APP/PlugIns/Tunnel.appex/Tunnel"
+
+      - name: Package IPA
+        run: |
+          APP="build/Build/Products/Release-iphoneos/BearXray.app"
+          mkdir -p Payload
+          cp -R "$APP" Payload/
+          zip -qry BearXray.ipa Payload
+          ls -lh BearXray.ipa
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: BearXray-ipa
+          path: BearXray.ipa

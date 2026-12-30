@@ -1,0 +1,6 @@
+build/
+Payload/
+*.ipa
+LibXray.xcframework/
+.DS_Store
+xcuserdata/
