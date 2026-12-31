@@ -30,12 +30,3 @@ enum LibXrayBridge {
     }
 }
 
-enum AppGroup {
-    static let id = "group.com.bearxray.app"
-    static var defaults: UserDefaults? { UserDefaults(suiteName: id) }
-    static var containerURL: URL? {
-        FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: id)
-    }
-    static let configKey = "xrayConfigJSON"
-    static let nodeNameKey = "selectedNodeName"
-}

@@ -5,10 +5,16 @@ class PacketTunnelProvider: NEPacketTunnelProvider {
 
     override func startTunnel(options: [String: NSObject]?,
                               completionHandler: @escaping (Error?) -> Void) {
-        guard let configJSON = AppGroup.defaults?.string(forKey: AppGroup.configKey),
-              !configJSON.isEmpty else {
+        guard let link = AppGroup.defaults?.string(forKey: AppGroup.linkKey),
+              !link.isEmpty else {
             completionHandler(NSError(domain: "BearXray", code: 1,
                 userInfo: [NSLocalizedDescriptionKey: "没有节点配置，先在 App 里选节点"]))
+            return
+        }
+        let (builtConfig, buildError) = XrayConfig.buildConfig(forLink: link)
+        guard let configJSON = builtConfig else {
+            completionHandler(NSError(domain: "BearXray", code: 4,
+                userInfo: [NSLocalizedDescriptionKey: buildError ?? "配置生成失败"]))
             return
         }
 

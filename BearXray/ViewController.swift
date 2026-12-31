@@ -89,13 +89,7 @@ class ViewController: UITableViewController {
             return
         }
         let node = nodes[index]
-        let (config, error) = XrayConfig.buildConfig(forLink: node.link)
-        guard let config = config else {
-            showAlert(error ?? "配置生成失败")
-            connectSwitch.setOn(false, animated: true)
-            return
-        }
-        AppGroup.defaults?.set(config, forKey: AppGroup.configKey)
+        AppGroup.defaults?.set(node.link, forKey: AppGroup.linkKey)
         AppGroup.defaults?.set(node.name, forKey: AppGroup.nodeNameKey)
         AppGroup.defaults?.synchronize()
 

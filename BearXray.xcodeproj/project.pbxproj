@@ -17,6 +17,8 @@
 		AA0000000000000000000008 /* PacketTunnelProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000008 /* PacketTunnelProvider.swift */; };
 		AA0000000000000000000009 /* LibXrayBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000005 /* LibXrayBridge.swift */; };
 		AA0000000000000000000010 /* LibXray.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000007 /* LibXray.xcframework */; };
+		AA0000000000000000000012 /* AppGroup.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000015 /* AppGroup.swift */; };
+		AA0000000000000000000013 /* AppGroup.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000015 /* AppGroup.swift */; };
 		AA0000000000000000000011 /* Tunnel.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = BB0000000000000000000011 /* Tunnel.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
@@ -49,6 +51,7 @@
 		BB0000000000000000000012 /* BearXray.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = BearXray.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		BB0000000000000000000013 /* BearXray.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = BearXray.entitlements; sourceTree = "<group>"; };
 		BB0000000000000000000014 /* Tunnel.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Tunnel.entitlements; sourceTree = "<group>"; };
+		BB0000000000000000000015 /* AppGroup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppGroup.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -56,7 +59,6 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				AA0000000000000000000007 /* LibXray.xcframework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -88,7 +90,6 @@
 				BB0000000000000000000001 /* AppDelegate.swift */,
 				BB0000000000000000000002 /* ViewController.swift */,
 				BB0000000000000000000003 /* NodeStore.swift */,
-				BB0000000000000000000004 /* XrayConfig.swift */,
 				BB0000000000000000000006 /* Assets.xcassets */,
 				BB0000000000000000000009 /* Info.plist */,
 				BB0000000000000000000013 /* BearXray.entitlements */,
@@ -100,6 +101,8 @@
 			isa = PBXGroup;
 			children = (
 				BB0000000000000000000008 /* PacketTunnelProvider.swift */,
+				BB0000000000000000000004 /* XrayConfig.swift */,
+				BB0000000000000000000005 /* LibXrayBridge.swift */,
 				BB0000000000000000000010 /* Info.plist */,
 				BB0000000000000000000014 /* Tunnel.entitlements */,
 			);
@@ -109,7 +112,7 @@
 		DD0000000000000000000004 /* Shared */ = {
 			isa = PBXGroup;
 			children = (
-				BB0000000000000000000005 /* LibXrayBridge.swift */,
+				BB0000000000000000000015 /* AppGroup.swift */,
 			);
 			path = Shared;
 			sourceTree = "<group>";
@@ -225,8 +228,7 @@
 				AA0000000000000000000001 /* AppDelegate.swift in Sources */,
 				AA0000000000000000000002 /* ViewController.swift in Sources */,
 				AA0000000000000000000003 /* NodeStore.swift in Sources */,
-				AA0000000000000000000004 /* XrayConfig.swift in Sources */,
-				AA0000000000000000000005 /* LibXrayBridge.swift in Sources */,
+				AA0000000000000000000012 /* AppGroup.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -236,6 +238,8 @@
 			files = (
 				AA0000000000000000000008 /* PacketTunnelProvider.swift in Sources */,
 				AA0000000000000000000009 /* LibXrayBridge.swift in Sources */,
+				AA0000000000000000000004 /* XrayConfig.swift in Sources */,
+				AA0000000000000000000013 /* AppGroup.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

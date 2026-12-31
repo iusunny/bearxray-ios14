@@ -16,6 +16,7 @@ enum XrayConfig {
             return (nil, "节点链接解析失败：\(LibXrayBridge.errorMessage(response))")
         }
         proxy["tag"] = "proxy"
+        proxy = patchTLS(proxy)
 
         let config: [String: Any] = [
             "log": ["loglevel": "warning"],
@@ -57,5 +58,24 @@ enum XrayConfig {
               let json = String(data: jsonData, encoding: .utf8)
         else { return (nil, "配置生成失败") }
         return (json, nil)
+    }
+}
+
+extension XrayConfig {
+    private static func patchTLS(_ outbound: [String: Any]) -> [String: Any] {
+        var outbound = outbound
+        guard var stream = outbound["streamSettings"] as? [String: Any],
+              var tls = stream["tlsSettings"] as? [String: Any],
+              (tls["allowInsecure"] as? Bool) == true
+        else { return outbound }
+        tls.removeValue(forKey: "allowInsecure")
+        let settings = outbound["settings"] as? [String: Any]
+        let vnext = (settings?["vnext"] as? [[String: Any]])?.first
+        if let address = (settings?["address"] as? String) ?? (vnext?["address"] as? String) {
+            tls["serverName"] = address
+        }
+        stream["tlsSettings"] = tls
+        outbound["streamSettings"] = stream
+        return outbound
     }
 }
